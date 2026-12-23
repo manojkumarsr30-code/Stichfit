@@ -1,0 +1,13 @@
+import Link from "next/link";import {PHONE,ADDRESS,WA} from "@/lib/data";
+import Image from "next/image";
+export default function Footer(){
+const headingClass="mb-5 font-serif text-lg font-medium text-blush";
+const linkClass="w-fit transition-colors duration-200 hover:text-blush focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush";
+return <footer className="bg-charcoal py-14 text-sm text-ivory/80">
+<div className="wrap grid items-start gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
+<div className="min-w-0"><div className="flex items-center gap-3"><Image src="/Image/Luxury Burgundy Stitch Fashion Logo.png" alt="" width={160} height={160} className="h-20 w-auto shrink-0 object-contain xl:h-24"/><span className="whitespace-nowrap font-serif text-base font-semibold tracking-[0.1em] text-ivory xl:text-lg">STICH FIT</span></div><p className="mt-4 max-w-xs leading-relaxed">Women's clothing and custom tailoring, designed around your style and comfort.</p></div>
+<div className="min-w-0"><p className={headingClass}>Explore<span className="mt-2 block h-px w-10 bg-blush/60"/></p><div className="flex flex-col gap-2.5">{[["About Us","/about"],["Services","/services"],["Gallery","/gallery"],["Contact Us","/contact"]].map(([l,h])=><Link key={h} href={h} className={linkClass}>{l}</Link>)}</div></div>
+<div className="min-w-0"><p className={headingClass}>Services<span className="mt-2 block h-px w-10 bg-blush/60"/></p><div className="flex flex-col gap-2.5"><Link className={linkClass} href="/services#everyday">Everyday & Professional</Link><Link className={linkClass} href="/services#bridal">Bridal & Designer</Link><Link className={linkClass} href="/services#concept">Concept & Couture</Link><Link className={linkClass} href="/services#additional">Alterations</Link></div></div>
+<div className="min-w-0"><p className={headingClass}>Visit<span className="mt-2 block h-px w-10 bg-blush/60"/></p><p className="leading-relaxed">{ADDRESS}</p><p className="mt-2">Phone: {PHONE}</p><div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2"><a className={linkClass} href={WA}>WhatsApp</a><a className={linkClass} href="#">Instagram</a><a className={linkClass} href="#">Facebook</a><a className={linkClass} href="#">Pinterest</a></div><p className="mt-3 text-xs text-ivory/60">Replace # with your real social profile links.</p></div>
+</div>
+<div className="wrap mt-12 flex flex-wrap justify-between gap-3 border-t border-ivory/10 pt-6"><span>© {new Date().getFullYear()} STICH FIT</span><span className="flex gap-4"><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms">Terms & Conditions</Link></span></div></footer>}

@@ -1,0 +1,1 @@
+import Link from "next/link";export default function N(){return <div className="sec wrap text-center"><h1 className="text-6xl">404</h1><p className="mt-3">This page could not be found.</p><Link href="/" className="btn mt-6">Back to home</Link></div>}

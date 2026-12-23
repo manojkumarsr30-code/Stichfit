@@ -1,0 +1,25 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ivory text-charcoal font-sans antialiased}
+h1,h2,h3{@apply font-serif text-wine}
+@layer components{
+.btn{@apply inline-flex items-center gap-2 rounded-full bg-wine px-7 py-3 text-sm text-ivory transition hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine}
+.btn-o{@apply inline-flex items-center gap-2 rounded-full border border-wine px-7 py-3 text-sm text-wine transition hover:bg-wine hover:text-ivory}
+.wrap{@apply mx-auto max-w-7xl px-5 md:px-8}
+.sec{@apply py-16 md:py-24}
+.inp{@apply w-full rounded-xl border border-wine/20 bg-white px-4 py-3 text-sm outline-none focus:border-wine}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.announcement-bar{overflow:hidden}
+.announcement-viewport{overflow:hidden;white-space:nowrap}
+.announcement-track{display:flex;width:max-content;animation:stich-fit-announcement 80s linear infinite;will-change:transform}
+.announcement-sequence{display:flex;flex:0 0 max-content;min-width:100vw;align-items:center;justify-content:space-between;gap:3rem;padding-right:3rem}
+.announcement-item{flex:0 0 auto}
+@keyframes stich-fit-announcement{to{transform:translateX(-50%)}}
+@media (hover:hover){.announcement-bar:hover .announcement-track{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){
+.announcement-track{animation:none!important;transform:none!important;will-change:auto}
+.announcement-sequence--duplicate{display:none}
+.announcement-sequence{min-width:max-content;justify-content:flex-start;gap:0;padding-right:0}
+.announcement-item:not(:first-child){display:none}
+.announcement-viewport{overflow-x:auto;scrollbar-width:none}
+.announcement-viewport::-webkit-scrollbar{display:none}
+}
